@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHARLAB — искусство из символов</title>
+<meta name="description" content="Поверните ASCII-скульптуру, попробуйте палитры и откройте любую работу в редакторе. Превращайте фото, GIF и видео в ASCII прямо в браузере.">
+<meta name="theme-color" content="#101214">
+<meta property="og:title" content="CHARLAB · У каждого пикселя свой символ">
+<meta property="og:description" content="Интерактивная ASCII-графика и редактор изображений, анимаций и видео.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2252%22%20height%3D%2252%22%20viewBox%3D%220%200%2052%2052%22%20role%3D%22img%22%20aria-label%3D%22CHARLAB%22%3E%3Crect%20width%3D%2252%22%20height%3D%2252%22%20fill%3D%22%23101214%22%20rx%3D%2210%22%2F%3E%3Cg%20transform%3D%22translate(6%206)%22%3E%3Cpath%20fill%3D%22%23B4FA62%22%20d%3D%22M10%200H30L40%2010V16H29V12L27%2010H13L10%2013V27L13%2030H20V40H10L0%2030V10Z%22%2F%3E%3Cpath%20fill%3D%22%23B4FA62%22%20d%3D%22M24%2030H40V40H24Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="./promo.css"></head>
+<body id="top">
+<header class="wrap"><a class="brand" href="#top"><img src="./brand/logo-dark.svg" alt="CHARLAB"></a>
+<nav><a href="#demo">Демо</a><a href="#tools">Возможности</a><a href="#gallery">Галерея</a></nav>
+<a class="button outline" href="./index.html">Редактор <span>↗</span></a></header>
+<main>
+<section class="hero wrap">
+<div class="intro"><small><i></i> ASCII STUDIO &nbsp; / &nbsp; 1.0</small>
+<h1>У каждого<br>пикселя свой<br><em>символ</em><b></b></h1>
+<p>Превращайте фото, GIF и видео в ASCII-арт. Собирайте композиции из слоёв и оживляйте их прямо в браузере.</p>
+<div class="actions"><a class="button" href="./index.html">Открыть редактор <span>↗</span></a><a class="textLink" href="#demo">Попробовать <span>↓</span></a></div>
+</div>
+<figure><div class="frame"><canvas id="hero" aria-label="Вращающийся трёхмерный узел из ASCII-символов"></canvas></div>
+<figcaption><button id="pause"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/><path d="M3 1l11 7-11 7z"/></svg></button><span class="desktop">Двигайте курсор по фигуре</span><span class="touch">Проведите по фигуре</span><code>114 × 62</code></figcaption></figure>
+</section>
+<section class="zone wrap" id="demo">
+<small>01 &nbsp; / &nbsp; Демо</small><h2>Соберите свой кадр<span>.</span></h2>
+<div class="lab"><div class="preview"><canvas id="result" aria-label="Результат преобразования"></canvas><div id="raw" hidden></div><button id="compare" aria-pressed="false">Показать оригинал</button></div>
+<div class="controls">
+<label>Изображение<select id="scene"></select></label>
+<fieldset><legend>Палитра</legend><div id="styles"></div></fieldset>
+<label>Плотность <output id="densityOut"></output><input id="density" type="range" min="48" max="168" step="2" value="116"></label>
+<label>Контраст <output id="contrastOut"></output><input id="contrast" type="range" min="-40" max="80" value="8"></label>
+<a id="continue" class="button" href="./index.html">Продолжить в редакторе <span>↗</span></a></div></div>
+</section>
+<section class="zone wrap" id="tools">
+<small>02 &nbsp; / &nbsp; Возможности</small><h2>От символа до анимации<span>.</span></h2>
+<div class="features">
+<article><div class="glyph">.:+%@</div><h3>Символы и цвет</h3><p>Задайте собственный набор знаков. Сохраните цвета фотографии или подберите палитру для постера.</p></article>
+<article><div class="glyph"><svg viewBox="0 0 60 40"><path d="m2 12 28-10 28 10-28 10zM2 20l28 10 28-10M2 28l28 10 28-10"/></svg></div><h3>Слои и маски</h3><p>Добавьте надпись или изображение, вырежьте контур карандашом и объедините слои в группу.</p></article>
+<article><div class="glyph"><svg viewBox="0 0 80 40"><path d="M0 20h12m16 0h24m16 0h12M20 12l8 8-8 8-8-8zM60 12l8 8-8 8-8-8zM40 1v38"/></svg></div><h3>Движение и видео</h3><p>Анимируйте слои по ключевым кадрам или подключите камеру. Сохраните результат в GIF или WebM.</p></article>
+</div></section>
+<section class="zone wrap" id="gallery"><small>03 &nbsp; / &nbsp; Галерея</small>
+<h2>Шесть экспериментов<span>.</span></h2><p>Выберите работу, чтобы рассмотреть её крупнее, скачать или изменить.</p><div id="collection"></div></section>
+<section class="outro wrap"><small>CHARLAB &nbsp; / &nbsp; ASCII STUDIO</small><h2>Теперь ваш ход<span>.</span></h2><p>Без регистрации. Файлы обрабатываются на вашем устройстве.</p><a class="button" href="./index.html">Открыть редактор <span>↗</span></a></section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="./brand/logo-dark.svg" alt="CHARLAB"></a><a href="#top">Наверх ↑</a></footer>
+<dialog id="lightbox"><div class="bar"><h3 id="caption"></h3><button id="close" aria-label="Закрыть">×</button></div>
+<div id="enlarge"></div><div class="bar"><button id="prev" aria-label="Предыдущая работа">←</button><button id="next" aria-label="Следующая работа">→</button><button id="png">↓ PNG</button><a id="remix" class="button" href="./index.html">В редактор ↗</a></div></dialog>
+<noscript>Для интерактивного демо включите JavaScript.</noscript>
+<script type="module" src="./promo.ts"></script></body></html>

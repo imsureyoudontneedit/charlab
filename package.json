@@ -1,0 +1,25 @@
+{
+  "name": "charlab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build && vite build --config promo.vite.ts && node release.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gifenc": "^1.0.3",
+    "gifuct-js": "^2.1.2",
+    "lucide-vue-next": "^1.0.0",
+    "pinia": "^4.1.1",
+    "vue": "^3.5.48"
+  },
+  "version": "1.0.0",
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vue-tsc": "^3.4.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

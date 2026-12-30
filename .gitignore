@@ -1,0 +1,13 @@
+node_modules/
+/dist/
+/site/
+/qa/*.png
+/*.zip
+/CHARLAB*.png
+/CHARLAB-*.gif
+/CHARLAB-*.webm
+/CHARLAB-*.charlab
+/CHARLAB-demo.*
+.env
+.env.*
+*.log
