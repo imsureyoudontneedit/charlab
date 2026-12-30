@@ -1,5 +1,5 @@
 import {type Extra,maskPath} from './studio'
-import {render, surface,type Options} from './engine'
+import {render, surface,type Options} from '../shared/engine'
 export type Layer=Extra&{id:number,text:string,image:string,color:string,x:number,y:number,size:number,opacity:number,visible:boolean,blend:GlobalCompositeOperation,angle:number,flipX:boolean,flipY:boolean}
 export type Assets=Map<number,HTMLCanvasElement>
 const measure=surface(1,1)

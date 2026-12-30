@@ -3,8 +3,8 @@ import MaskEditor from './MaskEditor.vue'
 import {PenTool} from 'lucide-vue-next'
 import {defaults,type Folder,type Point,extra,full,maskPath,at,type Key,type Pose} from './studio'
 import {Crop,Magnet,Grid2X2,Diamond,SkipBack,SkipForward,Repeat,Group} from 'lucide-vue-next'
-import credits from './THIRD-PARTY.txt?raw'
-import {source,startScene,works} from './exhibits'
+import credits from '../../docs/THIRD-PARTY.txt?raw'
+import {source,startScene,works} from '../shared/exhibits'
 import {bounds,artwork,download,type Layer} from './composition'
 import {pack,unpack} from './project'
 import {Sparkles,Clapperboard,CircleHelp,PanelRightClose,PanelRightOpen,FolderOpen,Save,FlipVertical,RotateCw} from 'lucide-vue-next'
@@ -12,7 +12,7 @@ import {nextTick,ref,onMounted,watch,computed} from 'vue'
 import {defineStore} from 'pinia'
 import {decode,encoder} from './gif'
 import {Eye,EyeOff,ArrowUp,ArrowDown,Camera,Square,FlipHorizontal,Play,Pause,Video,Rewind,Undo2,Redo2,Columns2,Trash2,X,Upload,Download,Copy,ChevronDown,RotateCcw,SlidersHorizontal,Palette,ScanLine,Minus,Plus,Maximize,Dices,Layers,Check,Image as Picture,Type,FileText} from 'lucide-vue-next'
-import {palettes,surface,demo,sets,preset,presets,render} from './engine'
+import {palettes,surface,demo,sets,preset,presets,render} from '../shared/engine'
 const state=defineStore('editor',{state:()=>({o:preset(0),idx:0})})()
 const o=state.o
 const file=ref<HTMLInputElement>(),canvas=ref<HTMLCanvasElement>(),stage=ref<HTMLElement>()
@@ -871,7 +871,7 @@ function scale(n:number){zoom.value=Math.max(25,Math.min(400,zoom.value+n))}
 </script>
 <template>
 <main :class="{zen:focusMode}" @click="menu=false;projectMenu=false" @dragover.prevent="drag=true" @drop.prevent="drag=false;load($event.dataTransfer?.files[0])" @keydown.esc="menu=false;projectMenu=false">
-<header><strong class="identity"><img src="./brand/logo-dark.svg" alt="CHARLAB" width="157" height="30"><sup>1.0</sup></strong>
+<header><strong class="identity"><img src="../../brand/logo-dark.svg" alt="CHARLAB" width="157" height="30"><sup>1.0</sup></strong>
 <input hidden type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/*,.charlab" ref="file" @change="load(file?.files?.[0])">
 <div class="project">
 <button title="Проект" :aria-expanded="projectMenu" :disabled="busy||live" @click.stop="menu=false;projectMenu=!projectMenu"><FolderOpen/><em>Проект</em></button>
@@ -1052,7 +1052,7 @@ function scale(n:number){zoom.value=Math.max(25,Math.min(400,zoom.value+n))}
 <div v-else class="presets"><h3><Layers/>Пресеты<button class="timeOpen" @click="timeline=true"><Diamond/>Шкала времени</button><button @click="dialog?.showModal()"><Plus/>Мои ({{saved.length}})</button><button @click="randomize"><Dices/>Случайный</button></h3>
 <div class="strip"><button v-for="([title],i) in presets" @click="apply(i)" :class="{chosen:state.idx===i}"><canvas class="thumb"></canvas><Check v-if="state.idx===i"/>{{title}}</button></div></div>
 <div v-if="drag" class="drop" @dragleave="drag=false">Отпустите файл для загрузки</div><div role="status" v-if="toast" class="toast">{{toast}}</div>
-<dialog class="manual" ref="help"><h2><img src="./brand/mark-lime.svg" width="23" height="23" alt="">Справка CHARLAB<button title="Закрыть" @click="help?.close()"><X/></button></h2>
+<dialog class="manual" ref="help"><h2><img src="../../brand/mark-lime.svg" width="23" height="23" alt="">Справка CHARLAB<button title="Закрыть" @click="help?.close()"><X/></button></h2>
 <p>Загрузите изображение, GIF или видео. Чтобы начать с камеры, разрешите браузеру доступ к ней. Микрофон не используется.</p>
 <p>Файлы обрабатываются в браузере. Сохраните работу через «Проект» перед закрытием. Файл .charlab включает исходное видео целиком или один кадр камеры.</p>
 <p>В разделе «Слои» добавьте текст или картинку. Отметьте объекты одного уровня, чтобы создать группу. На шкале времени добавьте ключ и переместите слой в другой момент.</p>

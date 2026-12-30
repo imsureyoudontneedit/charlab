@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build && vite build --config promo.vite.ts && node release.mjs",
+    "build": "vue-tsc --noEmit && vite build && vite build --config promo.vite.ts && node scripts/release.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

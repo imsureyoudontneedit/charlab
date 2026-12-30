@@ -1,6 +1,6 @@
 import {parseGIF,decompressFrame} from 'gifuct-js'
 import {GIFEncoder,quantize,applyPalette} from 'gifenc'
-import {surface} from './engine'
+import {surface} from '../shared/engine'
 
 export async function decode(file:File){
  const gif=parseGIF(await file.arrayBuffer())

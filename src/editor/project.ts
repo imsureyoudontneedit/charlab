@@ -1,5 +1,5 @@
 import {type Studio,defaults as studioDefaults,extra} from './studio'
-import {preset,sets,palettes,surface,type Options} from './engine'
+import {preset,sets,palettes,surface,type Options} from '../shared/engine'
 import type {Layer,Assets} from './composition'
 type Metadata={studio:Studio,options:Options,layers:Layer[],name:string,idx:number,selected:number,position:number,phase:number,zoom:number}
 function png(c:HTMLCanvasElement){

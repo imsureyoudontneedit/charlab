@@ -1,6 +1,6 @@
 import {sculpture} from './kinetic'
-import {works,styles,recipe,settings,source} from './exhibits'
-import {render} from './engine'
+import {works,styles,recipe,settings,source} from '../shared/exhibits'
+import {render} from '../shared/engine'
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
 sculpture(el('hero'))
 const images=new Map<number,HTMLCanvasElement>()
